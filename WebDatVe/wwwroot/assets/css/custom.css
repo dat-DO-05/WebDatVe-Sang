@@ -1,0 +1,34 @@
+﻿/* ===== FIX HEADER CHE CONTENT ===== */
+.main {
+    padding-top: 160px;
+}
+
+/* ===== TITLE ===== */
+.page-title {
+    color: #000;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* ===== MOVIE GRID ===== */
+#movieList {
+    row-gap: 20px;
+}
+
+/* ===== CARD PHIM ===== */
+.card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+/* ===== ẢNH PHIM ===== */
+.card-img-top {
+    height: 260px;
+    object-fit: cover;
+}

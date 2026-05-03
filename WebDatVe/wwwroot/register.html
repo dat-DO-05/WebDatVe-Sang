@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Register</title>
+
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/css/main.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div id="header"></div>
+
+    <main class="main" style="margin-top: 120px; min-height: 70vh;">
+
+        <section class="container d-flex justify-content-center">
+
+            <div class="card shadow-lg p-4" style="width: 450px; border-radius: 12px;">
+
+                <h3 class="text-center mb-4">Register</h3>
+
+                <form id="registerForm">
+
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-control" id="username" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="fullname" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone</label>
+                        <input type="text" class="form-control" id="phone">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Create Account
+                    </button>
+
+                    <p class="text-center mt-3 mb-0">
+                        Already have account?
+                        <a href="login.html">Login</a>
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <div id="footer"></div>
+
+    <!-- JS -->
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/include.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <!-- REGISTER LOGIC -->
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const data = {
+                tenDangNhap: document.getElementById("username").value,
+                ten: document.getElementById("fullname").value,
+                email: document.getElementById("email").value,
+                sdt: document.getElementById("phone").value,
+                matKhau: document.getElementById("password").value
+            };
+
+            try {
+                const res = await fetch("https://localhost:7106/api/NguoiDung/DangKy", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await res.json();
+
+                if (res.ok) {
+                    alert("Đăng ký thành công!");
+                    window.location.href = "login.html";
+                } else {
+                    alert(result.message || "Đăng ký thất bại");
+                }
+
+            } catch (err) {
+                console.log(err);
+                alert("Không kết nối được server");
+            }
+        });
+    </script>
+
+</body>
+</html>
